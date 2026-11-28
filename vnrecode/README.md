@@ -10,8 +10,9 @@ Python utility uses Pillow and ffmpeg to compress Visual Novel Resources
 * WebpRGBA - Alpha channel in webp. If false switches extension to png. (default: `true`)
 
 #### AUDIO section
-* Extension - Required audio file extension. It supports: `.aac`, `.flac`, `.m4a`, `.mp3`, `.ogg`, `.opus`, `.raw`, `.wav`, `.wma`.
-* BitRate - Required audio bitrate. For best quality use `320k` value.
+* Extension - Audio file extension. It supports: `.aac`, `.flac`, `.m4a`, `.mp3`, `.ogg`, `.opus`, `.raw`, `.wav`, `.wma`.
+* BitRate - Audio bitrate. For best quality use `320k` value.
+* Codec - Audio codec. You can choose `auto` or specific for destination file format.
 * SkipAudio - Skip processing all audio files. (default: `false`)
 
 #### IMAGE section
@@ -43,6 +44,7 @@ Python utility uses Pillow and ffmpeg to compress Visual Novel Resources
 * ` -j JOBS, --jobs JOBS ` - Number of threads
 * ` -ae A_EXT `            - Audio extension
 * ` -ab A_BIT `            - Audio bit rate
+* ` -ac A_CODEC `          - Audio codec
 * ` -id I_DOWN `           - Image resolution downscale multiplier
 * ` -ie I_EXT `            - Image extension
 * ` -ife I_FALLEXT `       - Image fallback extension

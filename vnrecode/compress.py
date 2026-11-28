@@ -68,6 +68,9 @@ class Compress:
         :return: Path of compressed audio file with md5 hash as prefix
         """
         bit_rate = self.__params.audio_bitrate
+        codec = self.__params.audio_codec
+        codec_param = {}
+        if codec != "auto": codec_param = {"c:a": codec}
         prefix = self.__utils.get_hash(input_path.name)
         out_file = Path(output_dir, f'.{prefix}_{input_path.stem}.{extension}')
         if not self.__params.audio_skip:
@@ -75,7 +78,7 @@ class Compress:
                 (FFmpeg()
                 .input(input_path)
                 .option("hide_banner")
-                .output(out_file,{"b:a": bit_rate, "loglevel": "error"})
+                .output(out_file, {"b:a": bit_rate, "loglevel": "error"}.update(codec_param))
                 .execute()
                 )
             except FFmpegError as e:

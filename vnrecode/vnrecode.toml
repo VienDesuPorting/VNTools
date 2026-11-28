@@ -9,6 +9,7 @@ Workers = 16
 [AUDIO]
 Extension = "opus"
 BitRate = "128k"
+Codec = "auto"
 SkipAudio = false
 
 [IMAGE]

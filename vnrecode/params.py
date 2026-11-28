@@ -21,6 +21,7 @@ class Params:
 
     audio_ext: str
     audio_bitrate: str
+    audio_codec: str
     audio_skip: bool
 
     image_downscale: int
@@ -61,6 +62,7 @@ class Params:
         webp_rgba = config["FFMPEG"]["WebpRGBA"] if args.config else args.webp_rgba
         audio_ext = config["AUDIO"]["Extension"] if args.config else args.a_ext
         audio_bitrate = config["AUDIO"]["BitRate"] if args.config else args.a_bit
+        audio_codec = config["AUDIO"]["Codec"] if args.config else args.a_codec
         audio_skip = config["AUDIO"]["SkipAudio"] if args.config else args.a_skip
         image_downscale = config["IMAGE"]["ResDownScale"] if args.config else args.i_down
         image_ext = config["IMAGE"]["Extension"] if args.config else args.i_ext
@@ -80,7 +82,7 @@ class Params:
 
         return cls(
             copy_unprocessed, force_compress, mimic_mode, hide_errors, webp_rgba, workers,
-            audio_ext, audio_bitrate, audio_skip,
+            audio_ext, audio_bitrate, audio_codec, audio_skip,
             image_downscale, image_ext, image_fall_ext, image_lossless, image_quality, image_skip,
             video_crf, video_skip, video_ext, video_codec, source, dest
         )
@@ -104,6 +106,7 @@ class Params:
         parser.add_argument("-j", "--jobs", type=int, help="Number of threads (default: cores count)", default=os.cpu_count())
         parser.add_argument("-ae", dest="a_ext", help="Audio extension (default: opus)", default="opus")
         parser.add_argument("-ab", dest="a_bit", help="Audio bit rate (default: 128k)", default="128k")
+        parser.add_argument("-ac", dest="a_codec", help="Audio codec (default: auto)", default="auto")
         parser.add_argument("-as", dest="a_skip", action='store_true', help="Skip audio recoding")
         parser.add_argument("-id", dest="i_down", type=float, help="Image resolution downscale multiplier (default: 1)", default=1)
         parser.add_argument("-ie", dest="i_ext", help="Image extension (default: avif)", default="avif")
