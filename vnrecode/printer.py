@@ -76,8 +76,6 @@ class Printer:
     def updater(self):
         cursor_frame = 0
         while True:
-            if self.stop_event.is_set():
-                break
             self.__print_messages()
             for file in self.active:
                 if file:
@@ -90,3 +88,7 @@ class Printer:
 
             sleep(self.update_rate)
             print(RET * (self.threads_n+1), end="") # Move cursor up
+
+            if self.stop_event.is_set() and len(self.__messages) == 0:
+                print(CLR, end="")
+                break
